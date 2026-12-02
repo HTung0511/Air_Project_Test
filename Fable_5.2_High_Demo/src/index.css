@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --color-paper: #f5f6f2;
+  --color-ink: #1f2937;
+  --color-accent: #4654c9;
+  --color-accent-soft: #eef0fc;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+svg text {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Thành phần dùng chung ---------- */
+.panel {
+  background: #ffffff;
+  border: 1px solid #e3e6df;
+  border-radius: 16px;
+  box-shadow: 0 1px 2px rgba(31, 41, 55, 0.04), 0 8px 24px -18px rgba(31, 41, 55, 0.18);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  border-radius: 10px;
+  border: 1px solid #d9ddd5;
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease,
+    transform 0.12s ease;
+}
+.btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  background: #f6f7fb;
+  border-color: #c3c9e8;
+  box-shadow: 0 2px 8px -4px rgba(70, 84, 201, 0.35);
+}
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.965);
+}
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: #94a3b8;
+  background: #f8f9f6;
+}
+.btn-on {
+  background: var(--color-accent-soft);
+  border-color: #aab2ea;
+  color: #2c3796;
+}
+.btn-on:hover:not(:disabled) {
+  background: #e6e9fb;
+}
+.btn-primary {
+  background: #e9f5f1;
+  border-color: #9fd0c2;
+  color: #0f5f4f;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #dcf0ea;
+  border-color: #7fc0ae;
+  box-shadow: 0 3px 10px -4px rgba(15, 95, 79, 0.4);
+}
+
+:where(button, [role="button"], [role="slider"], [role="tab"], input, a):focus-visible {
+  outline: 2px solid #4654c9;
+  outline-offset: 2px;
+}
+.city-hit:focus-visible {
+  outline: 2px solid #4654c9;
+  outline-offset: 1px;
+  border-radius: 6px;
+}
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.35rem;
+  height: 1.35rem;
+  padding: 0 0.3rem;
+  border-radius: 6px;
+  border: 1px solid #cfd4cb;
+  border-bottom-width: 2px;
+  background: #fbfbf9;
+  color: #334155;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ---------- Chuyển động (ngắn, chạy một lần, không lặp) ---------- */
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes num-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ring-ripple {
+  from {
+    opacity: 0.7;
+    transform: scale(0.75);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes cover-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.anim-pop {
+  animation: pop-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-fade {
+  animation: fade-in 0.22s ease both;
+}
+.anim-num {
+  animation: num-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-drawer {
+  animation: drawer-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-drop {
+  animation: drop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-rise {
+  animation: rise-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.anim-ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ring-ripple 0.7s ease-out both;
+}
+.ring-glide {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stagger > * {
+  animation: pop-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.15s;
+}
+
+/* Giảm chuyển động: mọi thứ hiện ngay, vẫn thao tác được đầy đủ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .anim-ripple {
+    display: none;
+  }
+}
