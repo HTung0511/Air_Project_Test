@@ -2,7 +2,7 @@
 
 **Nhiệm vụ:** Chennai, Hyderabad; Notebook 06 dự báo AQI; viết báo cáo.
 
-**Trạng thái: bản v1 để kiểm tra chéo, chưa xuất Google Docs.** Đây là tài liệu học lại quá trình, không phải chứng nhận cá nhân đã tự làm mọi thao tác. Các đoạn xưng “em” là lời giải thích để luyện sau khi hiểu và thực hành, không phải bằng chứng tác giả.
+**Trạng thái: bản v1.1, đã sửa truy vết nguồn sau phản hồi kiểm tra chéo; chưa xuất Google Docs.** Đây là tài liệu học lại quá trình, không phải chứng nhận cá nhân đã tự làm mọi thao tác. Các đoạn xưng “em” là lời giải thích để luyện sau khi hiểu và thực hành, không phải bằng chứng tác giả.
 
 ## 0. Đọc trước: đang nói về phiên bản nào?
 
@@ -182,7 +182,7 @@ Ví dụ minh họa: Q1=20, Q3=40 → IQR=20, cận [−10;70]; 80 bị gắn c�
 
 Tại sao theo tháng? Nền nồng độ có mùa; so ngày mùa cao với toàn năm dễ đánh dấu quá mức. Nhưng gộp mọi năm vẫn có thể bỏ qua thay đổi dài hạn, và ngưỡng dùng dữ liệu tương lai là phù hợp mô tả hồi cứu hơn là phát hiện realtime.
 
-### Số cờ trong checkpoint after_outliers cũ
+### Số cờ IQR in trong output notebook archive
 
 | Chất | Chennai | Hyderabad |
 |---|---:|---:|
@@ -198,7 +198,7 @@ Tại sao theo tháng? Nền nồng độ có mùa; so ngày mùa cao với toà
 | Benzene | 207 | 60 |
 | Toluene | 160 | 106 |
 
-Đây là output archive; các cờ hiện tại ở merged vẫn cùng số trên ngoại trừ PM2.5: **Chennai 64, Hyderabad 93**. Không báo số cũ 66/98 là số cuối. Tổng cờ các cột không phải tổng số dòng độc lập.
+Bảng này lấy từ output lưu trong `notebooks/archive/06_outliers_chennai_hyderabad.ipynb`, cell 6, không phải đếm từ CSV `*_after_outliers.csv`. CSV checkpoint đang lưu có số khác: Chennai PM2.5/PM10 là 72/20; Hyderabad là 98/32. Không dùng hai nguồn thay thế nhau hoặc tự suy thời điểm/lý do lệch khi chưa có bằng chứng. Các cờ hiện tại ở merged vẫn cùng số trong bảng output archive trên ngoại trừ PM2.5: **Chennai 64, Hyderabad 93**. Không báo số cũ 66/98 là số cuối. Tổng cờ các cột không phải tổng số dòng độc lập.
 
 ## 11. Đọc hình outlier thực sự thấy gì?
 
@@ -809,6 +809,8 @@ Kết luận nên nói: “Các sản phẩm chính có đủ để trình bày 
 
 **Artifact dự báo khác snapshot:** `Air-Project-main/reports/ra/round2/evidence/R2_B04_baseline_predictions.csv` tại commit `13e93ae12c483f01a573ee51ef9562a315e45068`. Dùng khóa City+Date+Date_target+split, không so theo số thứ tự dòng.
 
+**Nguồn khoảng tin cậy holdout:** `Air-Project-main/reports/ra/round2/evidence/R2_B04_baseline_paired_mae.csv` tại cùng commit `13e93ae12c483f01a573ee51ef9562a315e45068`; chọn dòng `baseline`, `holdout`, khối 14 ngày (9 khối), `Ridge L3` so `Ngày mai = hôm nay`: ΔMAE −1,019714, KTC95% [−2,702124; +0,483098]. Không lấy nhầm các dòng khối 7 hoặc 28 ngày.
+
 **Link nguồn code/data:** https://github.com/HTung0511/Air_Project_Test/tree/0337513d389ed46f371c1f59f1f747c462e62c13/Air-Project-main
 
 **Link artifact:** https://github.com/HTung0511/Air_Project_Test/blob/13e93ae12c483f01a573ee51ef9562a315e45068/Air-Project-main/reports/ra/round2/evidence/R2_B04_baseline_predictions.csv
@@ -825,3 +827,7 @@ Nhờ AI khác kiểm tra tài liệu này theo đúng snapshot, không train l�
 6. Không xác nhận đóng góp cá nhân chỉ từ lời xưng em. Chỉ ra chỗ cần chính Tùng xác nhận hoặc tự thực hành.
 
 Trả về ngắn: **vị trí | sai/chưa đủ bằng chứng | bằng chứng đối chiếu | câu sửa đề xuất**. Tách lỗi bắt buộc sửa khỏi gợi ý trình bày. Không viết thêm bộ script hay checklist dài, không chạy pipeline mới nếu chưa có yêu cầu.
+
+## Ghi nhận kiểm tra chéo v1 → v1.1
+
+Theo phản hồi AI kiểm tra chéo do người dùng cung cấp, các mốc số đã đối chiếu không phát hiện sai số; báo cáo Docs mới được đối chiếu chọn lọc sáu mốc, không phải toàn văn. Không gọi đây là chứng nhận “sạch 100%” cho tài liệu, pipeline hay dữ liệu đo. RA đã kiểm lại trực tiếp chênh số cờ CSV so output archive và dòng CI holdout nêu trên, rồi sửa truy vết nguồn. Các nội dung bên kiểm tra chéo chưa xác nhận gồm phần trăm diễn giải hệ số thời tiết, phần kiểm lại NB05, toàn văn Docs và hình dự báo; đóng góp cá nhân vẫn cần Tùng xác nhận. Không cần mở thêm vòng audit để xử lý hai chỉnh sửa nguồn này.
