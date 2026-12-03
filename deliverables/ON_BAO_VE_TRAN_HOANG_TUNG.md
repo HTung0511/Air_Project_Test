@@ -2,7 +2,7 @@
 
 **Nhiệm vụ:** Chennai, Hyderabad; Notebook 06 dự báo AQI; viết báo cáo.
 
-**Trạng thái: bản v1.1, đã sửa truy vết nguồn sau phản hồi kiểm tra chéo; chưa xuất Google Docs.** Đây là tài liệu học lại quá trình, không phải chứng nhận cá nhân đã tự làm mọi thao tác. Các đoạn xưng “em” là lời giải thích để luyện sau khi hiểu và thực hành, không phải bằng chứng tác giả.
+**Trạng thái: bản v1.2 — thêm khung IPO+ và kịch bản cho từng phần; chưa xuất Google Docs.** Đây là tài liệu học lại quá trình, không phải chứng nhận cá nhân đã tự làm mọi thao tác. Các đoạn xưng “em” là lời giải thích để luyện sau khi hiểu và thực hành, không phải bằng chứng tác giả.
 
 ## 0. Đọc trước: đang nói về phiên bản nào?
 
@@ -15,11 +15,39 @@
 
 ### Cách dùng tài liệu
 
+### Quy tắc luyện nói IPO+ (bổ sung v1.2)
+
+Mỗi phần có một thẻ IPO+ và kịch bản mở đầu; phần phân tích chi tiết bên dưới **vẫn giữ nguyên**, không bị thay bằng vài động từ. Khi bị hỏi sâu, phải mở lại từng bước, điều kiện, số liệu và công thức.
+
+**Ba lớp của “kiểm soát”:**
+1. **Quy tắc trong code:** hệ thống đang kiểm gì, không đồng nghĩa cá nhân đã tự kiểm.
+2. **Bằng chứng đã có:** output/CSV, RA hoặc AI khác đã đối chiếu gì; ghi đúng chủ thể và phạm vi.
+3. **Cá nhân tự thực hiện:** chỉ nói “em đã kiểm/phát hiện/sửa” khi Tùng thực sự làm và giải thích được kết quả.
+
+Độc lập thể hiện ở khả năng lập luận và kiểm chứng, **không phải giả vờ không dùng AI**. Không dùng các câu minh họa chung như “dữ liệu sạch100%”, “độ chính xác72%→86%”, hoặc “em đổi mean sangmedian” nếu không có bằng chứng ở dự án này. Median trong pipeline là lựa chọn triển khai hiện có, chưa có bằng chứng Tùng tự thay từmean sau một thí nghiệm.
+
+Trên slide chỉ giữ luồng3–5từ mỗiô và tối đa1–2mốc số. Kịch bản là gợi ý diễn đạt, không cần học nguyên văn. Mục tiêu nhớ đường đi và lý do; số chính xác có thể tra bảng. Mỗi ví dụ kiểm soát nên nói đủ: **nguy cơ → cách kiểm → kết quả → giới hạn**.
+
+
 Lần 1: hiểu luồng raw → missing → outlier → clean → feature → dự báo → đánh giá. Lần 2: tự mở code ở các bước có tên hàm. Lần 3: tính tay ví dụ nội suy, lag, sai số và confusion matrix. Chỉ sau đó mới tập diễn đạt bằng lời của mình.
 
 ---
 
 # PHẦN I — EM CHỊU TRÁCH NHIỆM VỀ ĐIỀU GÌ?
+
+### Thẻ nhớ IPO+ — Phạm vi trách nhiệm
+
+`[Hai thành phố; NB06] → [Tách nhiệm vụ → Theo quy ước → Bàn giao] → [CSV; notebook; báo cáo]`
+
+- **Input:** Phân công Chennai, Hyderabad; dự báo sử dụng dữ liệu chung tám thành phố; tham gia báo cáo.
+- **Process:** Tách trách nhiệm → dùng hàm chung → nối dữ liệu → trình bày bằng chứng. Dùng cùng quy ước để sản phẩm cá nhân ghép được với nhóm, không tạo một quy trình riêng không tương thích.
+- **Output:** Hai bộ dữ liệu thành phố; Notebook06 và kết quả đánh giá; nội dung báo cáo trong phạm vi đóng góp thực tế.
+- **Kiểm soát:** (1) Phân biệt dữ liệu cá nhân phụ trách với dữ liệu tám thành phố dùng huấn luyện. (2) Phân biệt hàm dùng chung với phần mình thực sự viết/kiểm tra. **Tùng cần tự xác nhận phạm vi tác giả**, repo không xác nhận thay.
+
+**Kịch bản nói — sau khi tự xác nhận phân công:**
+
+> “Em là Trần Hoàng Tùng. Em phụ trách tiền xử lý Chennai và Hyderabad, Notebook06 dự báo AQI và tham gia viết báo cáo. Em chia công việc thành hai luồng: làm dữ liệu hai thành phố tương thích với chuẩn nhóm, rồi sử dụng bảng chung tám thành phố cho mô hình. Vì vậy em không nói mô hình chỉ học từ hai thành phố của em. Trách nhiệm em cần bảo vệ là hiểu luồng dữ liệu và kiểm tra được các đầu ra em sử dụng, kể cả khi dùng lại hàm chung hoặc có AI hỗ trợ.”
+
 
 > “Phần em có hai tầng. Ở tiền xử lý, em phụ trách dữ liệu Chennai và Hyderabad theo quy ước chung để ghép được với sáu thành phố còn lại. Ở phân tích, em phụ trách Notebook 06: kiểm tra liệu thông tin chất ô nhiễm và thời tiết đến ngày hôm nay có giúp dự báo AQI ngày mai tốt hơn cách lấy AQI hôm nay làm dự báo hay không. Em còn tham gia viết báo cáo để nối cách xử lý, kết quả và giới hạn thành một lập luận nhất quán.”
 
@@ -46,6 +74,22 @@ Hyderabad ít hơn ba dòng vì bắt đầu muộn ba ngày, **không phải em
 ---
 
 # PHẦN II — MISSING: CỤ THỂ EM DỌN CÁI GÌ?
+
+### Thẻ nhớ IPO+ — Missing
+
+`[4.015 dòng raw] → [Kiểm kê → Nhận diện zero → Gắn cờ → Nội suy] → [Giữ ngày; còn NaN]`
+
+- **Input:** Chennai2.009 dòng, Hyderabad2.006; Chennai PM10 thiếu1.707 ô và Xylene thiếu2.009 ô; các cột thiếu không đều nhau.
+- **Process:** Đếm ô/đoạn thiếu → đổi runzero≥3 thành NaN → tạo cờ → nội suy đoạn trong≤14 ngày. Không điền khối dài vì không có cơ sở tin đường thẳng kéo dài là dữ liệu thật.
+- **Output:** Bảng có giá trị và cờ thiếu; số ngày không đổi. Ví dụ PM2.5 Chennai25/06/2016 được điền61,985 trong bảng hồi cứu. Clean cuối PM10 Chennai vẫn thiếu1.698 ô, không phải bảng hết missing.
+- **Kiểm soát:** (1) Tự tính61,985 từ hai điểm neo và chỉ ra thông tin ngày sau. (2) Đọc điều kiện khôi phục toàn gap>14 về NaN; không dùng `limit=14` để lấp một phần gap dài. **Đây là bài cần tự làm trước khi nói đã kiểm**; lỗi nội suy cũ có bằng chứng trong code, chưa có bằng chứng chính Tùng là người phát hiện.
+
+**Kịch bản nói:**
+
+> “Đầu vào phần em là4.015dòng của Chennai và Hyderabad. Em không bắt đầu bằng điền hết ô trống, mà xem thiếu ở cột nào và có kéo dài liên tục không. Quy trình phân biệt runzero nghi vấn, giữ cờ trước nội suy, rồi chỉ điền đoạn ngắn có hai điểm neo. Ví dụ thật ở Chennai, giữa50,94 và73,03 thì giá trị giữa là61,985. Con số đó là nội suy, không phải quan trắc thật. Điểm kiểm soát em phải nắm là gap dài hơn14ngày phải giữ nguyên cả đoạn, và AQI không được nội suy. Do đó bảng cuối vẫn có missing là chủ đích, không phải em quên xử lý.”
+
+**Nếu đã tự thực hành, bổ sung:** “Em đã tự tính lại ví dụ61,985 và đọc điều kiện giữ toàn gap dài; em không chỉ nhìn số missing giảm để kết luận xử lý đúng.” Nếu chưa thực hành, không đọc câu này như việc đã làm.
+
 
 ## 2. Bước đọc và kiểm kê, trước khi điền bất kỳ ô nào
 
@@ -162,6 +206,22 @@ Mục tiêu là **trung thực và giữ dấu vết**, không phải tối thi�
 ---
 
 # PHẦN III — OUTLIER VÀ “AFTER”: KHÔNG PHẢI THẤY CAO LÀ XÓA
+
+### Thẻ nhớ IPO+ — Outlier và bàn giao after/clean
+
+`[Sau missing] → [IQR tháng → Gắn cờ → Điều tra riêng → Chuẩn hóa] → [Clean 40 cột]`
+
+- **Input:** Nồng độ có đỉnh cao và checkpoint cũ; cao bất thường chưa chắc là lỗi.
+- **Process:** Tính IQR theo tháng → chỉ gắn cờ → điều tra nghi lỗi bằng luật riêng → thống nhất schema. **Sơ đồ là các khối tư duy; thứ tự chạy pipeline cuối là missing→suspect→IQR**, không lấy thứ tự khối trình bày thay cho thứ tự code.
+- **Output:** Chennai2.009×40, Hyderabad2.006×40 trong CSV clean cuối. Luật suspect đổi ô PM2.5/AQI ở hai ngày Chennai, năm ngày Hyderabad; không xóa bảy dòng. Cờ IQR hiện tại PM2.5 lần lượt64/93.
+- **Kiểm soát:** (1) Tìm trong hàm IQR xem có sửa giá trị không, rồi đối chiếu một ô raw–clean ở bước suspect. (2) Kiểm nguồn bảng: output archive66/98 khác CSV checkpoint72/98 và merged64/93. **Chênh nguồn được RA/AI kiểm tra chéo phát hiện; không nhận là phát hiện cá nhân nếu chưa tự kiểm.**
+
+**Kịch bản nói:**
+
+> “Ở outlier, em phân biệt phát hiện bất thường với kết luận dữ liệu sai. IQR tính riêng theo tháng để giảm việc đánh dấu nhầm nền mùa; hàm này chỉ thêm cờ. Bước suspect riêng mới có hành động đặtNaN, dựa trên ngữ cảnh và tính nhất quán PM2.5/PM10. Với phần hai thành phố, bảy ngày có ô bị đổi, nhưng số dòng vẫn giữ. Khi bàn giao em phải kiểm cả tên cột và phiên bản nguồn, vì output notebook cũ, checkpoint và clean cuối không hoàn toàn giống nhau. Em không dùng số66/98 của output archive để gọi đó là số cờ cuối64/93.”
+
+**Nếu đã tự thực hành, bổ sung:** “Em đã mở ngày21/02/2016 ở Hyderabad: PM2.5 raw525,09 và PM10 94 cho tỷ số khoảng5,59; sau đó em đối chiếu ô PM2.5/AQI và cờ suspect ở bảng cuối.” Điều này chứng minh đọc được hành động của luật, không chứng minh thiết bị thật sự lỗi.
+
 
 ## 9. Hai khái niệm phải tách
 
@@ -288,6 +348,22 @@ Chennai có trung bình AQI cao hơn Hyderabad nhưng trung vị thấp hơn: ph
 ---
 
 # PHẦN IV — NOTEBOOK 06: DỰ BÁO KHÔNG PHẢI ĐOÁN BỪA
+
+### Thẻ nhớ IPO+ — Tạo dự báo
+
+`[AQI; chất; weather] → [Ghép ngày → Tạo feature → Fit train → Exp dự báo] → [AQI t+1]`
+
+- **Input:** Bảng chất lượng không khí ngày của tám thành phố và weather daily; cần AQI(t) và AQI(t+1) để đánh giá.
+- **Process:** Ghép City–Date → tạo lag và mask/ffill → fit preprocessing/Ridge trong train → exp về điểmAQI. Chọnalpha bằng validation thời gian, không tối ưu trên test.
+- **Output:** Một sốAQI cho từng cặp ngày. Ví dụ Chennai19→20/11/2019: L3=71,591371, thực tế47. Không phải tổng tùy ý của nhiệt độ và AQI.
+- **Kiểm soát:** (1) Tự dựng bảy AQI trước19/11 và tính598/7, xác nhận không lẫn ngày đích. (2) Chỉ đúng chỗ `.fit` imputer/scaler nằm trong fold; phân biệt kiểm builder với kiểm causal toàn pipeline. **Chưa tái tạo phép nhân từ fitted Ridge trong tài liệu này.**
+
+**Kịch bản nói:**
+
+> “Một mẫu của em là thành phố ở ngày hôm nay, nhãn là AQI ngày lịch kế tiếp. Em kiểm tra chuỗi ngày trước khi shift để không nhầm ‘dòng sau’ với ‘ngày mai’. L1 dùng lịch sửAQI và mùa, L2 thêm năm chất, L3 thêm chín biến weather đến hết ngày hôm nay. Mọi bước học trung vị, chuẩn hóa và mô hình được fit trong train. Ridge học trên logAQI rồi lấyexp để trả về điểmAQI. Em so các mức để biết thêm một nhóm thông tin đóng góp bao nhiêu, chứ không đưa mọi cột vào rồi chỉ báo một số điểm tốt.”
+
+**Câu đào sâu cần nhớ:** “Ở Chennai19/11, bảy ngày trước có tổng598 nên feature tuần là ln(598/7), không phải ln của trung bình có cả AQI hôm nay63, càng không có nhãn ngày mai47.”
+
 
 ## 16. Câu hỏi cần trả lời
 
@@ -475,6 +551,22 @@ L3 không bằng cách cộng thẳng AQI với nhiệt độ hoặc nhân một
 
 # PHẦN V — ĐÁNH GIÁ: “CHÍNH XÁC BAO NHIÊU” PHẢI TRẢ LỜI ĐÚNG
 
+### Thẻ nhớ IPO+ — Đánh giá và cảnh báo
+
+`[Dự báo; thực tế] → [Tính lỗi → So baseline → Bootstrap → Xét ngưỡng] → [MAE; TP/FP/FN]`
+
+- **Input:** Test1.947 cặp có cùng khóa cho mọi mô hình,389 cặp nặng; holdout đánh giá riêng.
+- **Process:** Tính sai số từng cặp → so cùng baseline → tính bất định theo block → kiểm đánh đổi cảnh báo. Ngưỡng F2 đã chọn trên validation của train.
+- **Output:** Test MAE23,47→19,52, giảm16,8%; riêng L2→L3 khoảng1,40điểm. L3≥166 có377TP,113FP,12FN; recall96,9%, precision76,9%.
+- **Kiểm soát:** (1) Tự tính sai số ca Chennai:24,591371, kém baseline16; không chỉ chọn ngày mô hình thắng. (2) Xét ngưỡng trên float gốc:165,973826<166 vẫn không báo. Không diễn giảiMAE thành khoảng dự báo hay R² thành accuracy.
+
+**Kịch bản nói:**
+
+> “Em đánh giá bằng sai số so với baseline, không nói chung mô hình chính xác bao nhiêu phần trăm. Trên test, MAE L3 là19,52 so23,47 của cách ngày mai bằng hôm nay. Nhưng riêng weather chỉ đóng góp khoảng1,40điểm khi soL3 vớiL2. Cảnh báo là một bài toán đánh đổi khác: hạ ngưỡngL3 xuống166 bắt được377trong389ca nặng, đồng thời có113báo nhầm. Em phải trình bày cả hai vế. Chính hai ví dụ ngày19/11 của Chennai và Hyderabad đều thua baseline cũng giúp thấy kết quả trung bình không bảo đảm từng ngày đều tốt.”
+
+**Nếu đã tự thực hành, bổ sung:** “Em đã tính377/389 và377/490 để phân biệt recall vớiprecision, và kiểm ca165,973826 trước khi làm tròn.” Không nói đã tự tính toàn bộ bootstrap nếu chỉ đọc artifact.
+
+
 ## 29. Công thức, ý nghĩa, điều không được nói
 
 Với n cặp có thực tế y và dự báo p:
@@ -575,6 +667,22 @@ Vì chỉ18nặng, không quảng cáo tỷ lệ cảnh báo holdout như kết 
 
 # PHẦN VI — TRƯỚC KHI TIN MÔ HÌNH, EM CẦN HIỂU CÁC CHẨN ĐOÁN
 
+### Thẻ nhớ IPO+ — Chẩn đoán và giới hạn
+
+`[Residual; feature] → [Xem hình → Kiểm giả định → Thử độ bền → Khoanh giới hạn] → [Kết luận có điều kiện]`
+
+- **Input:** Chẩn đoán OLS trên5.118 dòng train đủfeature, kết quả Ridge và các phép kiểm độ bền lưu sẵn.
+- **Process:** Đọc residual → xem VIF/phụ thuộc thời gian → so phép kiểm độ bền → rà phạm vi leakage. Dùng nhiều bằng chứng vì một metric đẹp có thể che sai sót.
+- **Output:** Log giảm dạng phễu nhưng không chữa mọi giả định; dùngSE bền/block để diễn giải. Kết quả dự báo là hồi cứu; F01 chưa đóng.
+- **Kiểm soát:** (1) Phân biệt hệ sốOLS với fittedRidge, không dùng sai mô hình để giải thích một số dự báo. (2) Nhận ra cắt bảngclean không kiểm được tác động nhìn tương lai trong cleaner. Đây là kết luận đã có của phiên rà soát, không xác nhận Tùng tự phát hiện đầu tiên.
+
+**Kịch bản nói:**
+
+> “Em không dừng ởMAE thấp. Em còn phải xem residual có phình theo mứcAQI không, có tự tương quan không và các biến có tương quan cao không. Log giúp giảm hình phễu nhưng không làm mọi giả định tự nhiên đạt. Em cũng táchOLS dùng diễn giải vớiRidge dùng dự báo. Quan trọng nhất là phép thửas-of cũ chỉ cắt bảng đãclean: nếu cleaner trước đó nhìn cả tương lai thì phép thử ấy chưa đủ. Vì vậy em không nói hệ thống đã an toànrealtime hoặc F01 đã đóng.”
+
+**Câu trả lời khi chưa tự chạy chẩn đoán:** “Các con số này có trong output lưu; em đã học cách đọc và giới hạn của chúng, chưa nhận đã tự chạy lại toàn bộ kiểm định.”
+
+
 ## 35. OLS diễn giải không phải Ridge dự báo
 
 Notebook fit OLS ở L3 trên **5.118/5.741 dòng train đủ feature**, khoảng89%; Ridge dự báo dùng pipeline impute. Hai mô hình không cùng chính xác hệ số. Không đem bảng OLS vào giải thích phép nhân ra dự báo Ridge từng ngày.
@@ -653,6 +761,22 @@ Vì vậy lời bảo vệ đúng là: “Em có các biện pháp giảm rò r�
 
 # PHẦN VII — AI GIÚP GÌ, EM THỰC SỰ KIỂM CHỨNG ĐẾN ĐÂU?
 
+### Thẻ nhớ IPO+ — Sử dụng AI và trách nhiệm cá nhân
+
+`[Code; gợi ý AI] → [Đọc luồng → Tính mẫu → So nguồn → Ghi giới hạn] → [Hiểu và kiểm được]`
+
+- **Input:** Công cụAI, code chung, artifact và trách nhiệm cá nhân.
+- **Process:** Xác định điều cần hiểu → tự kiểm mẫu nhỏ → so nguồn → công khai phần chưa kiểm. AI hỗ trợ không thay cho bằng chứng.
+- **Output:** Một danh sách cụ thể các kiểm tra cá nhân thực sự đã làm; chưa thực hành thì trạng thái là chưa làm, không phải đã đạt.
+- **Kiểm soát:** Chọn1–2 phép trong mục41 để tự mở file và tính trước mặt người khác. Chỉ chuyển câu “cần kiểm” thành “đã kiểm” sau khi làm, lưu tênfile/khóa/ngày/kết quả; không cần tạo thêm hồ sơaudit lớn.
+
+**Kịch bản nói — bản trung thực trước khi hoàn tất thực hành:**
+
+> “Em có sử dụngAI hỗ trợ, nhưng không dùng việcAI trả lời trôi chảy để kết luận code đúng. Em phân biệt những kết quả nhóm đã lưu và việc em tự kiểm. Với phần em chưa tự thực hiện, em nói rõ. Để làm chủ phần này, em cần tự tính được nội suy, lagAQI, sai số một ngày vàrecall/precision; đồng thời chỉ đúng giới hạn của kiểm rò rỉ. Những phép kiểm nhỏ nhưng cụ thể có ý nghĩa hơn câu ‘em đã kiểm tra hết’.”
+
+**Mẫu chỉ điền sau thực hành:** “AI hỗ trợ em ở [việc thật]. Em tự kiểm [file/khóa] bằng [phép tính/thao tác], kết quả [số thực tế]. Qua đó em xác nhận được [phạm vi hẹp], còn [giới hạn] em chưa xác nhận.” Không bịa tình huống mình đổi thuật toán hoặc sửa lỗiAI chỉ để có câu chuyện độc lập.
+
+
 ## 39. Không viết lại lịch sử đóng góp cho đẹp
 
 Repo và output không đủ chứng minh ai gõ từng dòng hay cá nhân đã tự xem từng bảng. Có thể nói AI hỗ trợ đề xuất cấu trúc code, giải thích thống kê, soạn nháp diễn giải và rà tính nhất quán **nếu đúng với quá trình cá nhân**. Không khẳng định tất cả chi tiết đó là lịch sử đã xác minh.
@@ -690,6 +814,22 @@ Sau khi tự làm, có thể nói đúng sự thật: “Em đã kiểm các m�
 ---
 
 # PHẦN VIII — VIẾT BÁO CÁO VÀ ĐỐI CHIẾU YÊU CẦU
+
+### Thẻ nhớ IPO+ — Báo cáo và yêu cầu nhóm
+
+`[Kết quả; yêu cầu] → [Chọn nguồn → Nối lập luận → Đối chiếu bảng → Ghi hạn chế] → [Báo cáo nhất quán]`
+
+- **Input:** Kết quả nhiều notebook/phiên bản và bản báo cáo mới, không chỉ một bảngmetric.
+- **Process:** Chọn đúng phiên bản → giải thích phương pháp → đối chiếu số/lời → ghi giới hạn. Báo cáo giúp người đọc hiểu tại sao kết luận được phép rút ra.
+- **Output:** Chuỗi lập luận dữ liệu→phương pháp→kết quả→giới hạn; trách nhiệm viết cụ thể cần Tùng xác nhận. Không mặc định một mình viết toàn bộ.
+- **Kiểm soát:** (1) Phân biệt60,49/55,82validation với64,47/43,41test. (2) Không gọiL4 là cận trên được chứng nhận, không quy toàn bộ16,8% cho weather. BảnDocs mới chỉ được bên kiểm tra chéo đối chiếu chọn lọc sáu mốc, chưa chứng nhận toàn văn.
+
+**Kịch bản nói — cần tự xác nhận phần viết:**
+
+> “Trong phạm vi báo cáo em tham gia, em cần làm rõ dữ liệu đã qua bước nào và mỗi kết quả trả lời câu hỏi gì. Ví dụ bảngtest phải dùng sốtest, không lấy sốvalidation vì trông thuận mắt. Khi viết vềweather, em phải soL3 vớiL2 để không nhận cả lợi ích của chất ô nhiễm là lợi ích thời tiết. Em cũng giữ các hạn chế ngay cạnh kết luận, đặc biệt là dữ liệu hồi cứu vàF01. Phần em trực tiếp viết là [nêu đúng chương/mục đã làm]; phần khác em chỉ tham gia đối chiếu hoặc phối hợp.”
+
+Không đọc nguyên chỗngoặc như câu hoàn chỉnh. Xác nhận phạm vi trước khi dùng kịch bản để trình bày đóng góp.
+
 
 ## 42. Viết báo cáo không phải chỉ dán output
 
@@ -731,6 +871,24 @@ Kết luận nên nói: “Các sản phẩm chính có đủ để trình bày 
 ---
 
 # PHẦN IX — LUYỆN VẤN ĐÁP BẰNG HIỂU BIẾT
+
+### Thẻ nhớ IPO+ — Trả lời hội đồng
+
+`[Câu hỏi] → [Xác định phạm vi → Nêu cách làm → Dẫn số → Giới hạn] → [Trả lời có bằng chứng]`
+
+- **Input:** Một câu hỏi có thể nhắm vào thao tác, công thức, kết quả hoặc tính trung thực.
+- **Process:** Nói đúng câu đang hỏi → giải thích lựa chọn → đưa một ví dụ → nêu giới hạn liên quan. Không kéo mọi câu về lời giới thiệu đã học thuộc.
+- **Output:** Câu trả lời ngắn đủ ý, có thể mở sâu bằng bảng/code đã dẫn trong tài liệu.
+- **Kiểm soát:** Nếu quên số chính xác, nói rõ và xin đối chiếu bảng; không đoán. Nếu câu hỏi vượt phần tự kiểm, phân biệt kết quả artifact với bằng chứng cá nhân.
+
+**Kịch bản chuyển ý khi được hỏi sâu:**
+
+> “Em xin tách câu này thành đầu vào, cách xử lý, kết quả và điểm em cần kiểm soát. Ở đầu vào…, nhóm chọn cách… vì… Kết quả em đối chiếu ở… Điểm không được kết luận quá mức là… Nếu thầy/cô muốn, em có thể mở đúng hàm hoặc ví dụ để giải thích tiếp.”
+
+**Ví dụ đầy đủ — ‘Vì sao không xóa hết outlier?’:**
+
+> “Đầu vào là chuỗi nồng độ có đỉnh cao, mà đỉnh có thể là ô nhiễm thật. Quy trìnhIQR của nhóm chỉ xác định điểm lệch so tháng rồi thêm cờ; luật nghi lỗi là bước riêng. Đầu ra vì vậy vẫn giữ ngày và phần lớn giá trị cao. Điểm kiểm soát là phải xem hành động nằm ở hàm nào, không nhầm cờoutlier với lệnhxóa. Em cũng không gọi luật nghi lỗi là xác nhận cảm biến hỏng.”
+
 
 ## 44. Những câu dễ bị hỏi xoáy
 
@@ -831,3 +989,7 @@ Trả về ngắn: **vị trí | sai/chưa đủ bằng chứng | bằng chứng
 ## Ghi nhận kiểm tra chéo v1 → v1.1
 
 Theo phản hồi AI kiểm tra chéo do người dùng cung cấp, các mốc số đã đối chiếu không phát hiện sai số; báo cáo Docs mới được đối chiếu chọn lọc sáu mốc, không phải toàn văn. Không gọi đây là chứng nhận “sạch 100%” cho tài liệu, pipeline hay dữ liệu đo. RA đã kiểm lại trực tiếp chênh số cờ CSV so output archive và dòng CI holdout nêu trên, rồi sửa truy vết nguồn. Các nội dung bên kiểm tra chéo chưa xác nhận gồm phần trăm diễn giải hệ số thời tiết, phần kiểm lại NB05, toàn văn Docs và hình dự báo; đóng góp cá nhân vẫn cần Tùng xác nhận. Không cần mở thêm vòng audit để xử lý hai chỉnh sửa nguồn này.
+
+## Ghi nhận v1.2
+
+Bổ sung thẻ IPO+ và kịch bản cho cả chín phần, không đổi các bảng số và kết luận đã đối chiếu ởv1.1. Phân biệt hành động của code, kiểm chứng của RA/AI khác và kiểm chứng cá nhân. Các kịch bản mới là nội dung luyện nói, chưa phải lời xác nhận Tùng đã hoàn tất những thực hành được nêu.
